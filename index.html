@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Video Generation Models Are Implicit Value Estimators for Robot Manipulation">
+<title>Video Generation Models Are Implicit Value Estimators for Robot Manipulation</title>
+<style>
+@font-face{font-family:"Google Sans";src:url(assets/fonts/GoogleSans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(assets/fonts/NotoSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(assets/fonts/NotoSans-Italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{--ink:#1d1d1f;--text:#424245;--muted:#6e6e73;--line:#e3e3e8;--band:#f5f5f7;--card:#fff;--blue:#0071e3;--green:#2e9e5b;--red:#d9473f;
+  --display:"Google Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--body:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --r-lg:28px;--r-md:18px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}
+img,video{display:block;max-width:100%}
+b,strong{color:var(--ink);font-weight:600}
+sub,sup{font-size:75%;line-height:0}
+
+/* floating navigation */
+.navbar{position:fixed;z-index:50;top:10px;left:50%;transform:translateX(-50%);width:min(1040px,calc(100% - 16px));border-radius:var(--r-md);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.navbar .in{display:flex;align-items:center;height:54px;padding:0 10px 0 22px}
+.navbar a{color:var(--text);display:flex;align-items:center;padding:.42rem .9rem;white-space:nowrap;font-size:.9rem;font-weight:500;border-radius:999px;transition:color .18s ease,background .18s ease}
+.navbar .brand{color:var(--ink);font-family:var(--display);font-size:1.15rem;font-weight:600;letter-spacing:-.01em;padding-left:0}
+.navbar .end{margin-left:auto;display:flex;align-items:center;gap:.15rem;overflow-x:auto;scrollbar-width:none}
+.navbar .end a:hover{color:var(--ink);background:rgba(0,0,0,.06)}
+
+/* hero */
+.hero{padding:9rem 1.5rem 0;text-align:center}
+.hero::before{content:"Value from Instruction Gain";display:block;font:600 1.25rem/1.2 var(--display);letter-spacing:-.01em;color:var(--ink);margin-bottom:.9rem}
+.publication-title{font-family:var(--display);font-size:clamp(2.3rem,5.4vw,4.1rem);font-weight:600;line-height:1.06;letter-spacing:-.028em;color:var(--ink);margin:0 auto;max-width:1040px;text-wrap:balance}
+.container{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+.container > .narrow:first-child{display:flex;flex-direction:column;max-width:1000px;padding-bottom:6rem}
+.teaser-cap{order:-1;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.4;color:var(--muted);text-align:center;margin:1.4rem auto 3rem;max-width:760px;text-wrap:balance}
+
+/* sections: alternating full-width bands */
+hr{display:none}
+.narrow{max-width:840px;margin:0 auto}
+.section.narrow{max-width:760px}
+.section{position:relative;padding:6.5rem 0}
+.section:nth-of-type(odd)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--band)}
+.title{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.25rem);font-weight:600;line-height:1.08;letter-spacing:-.025em;color:var(--ink);text-align:center;margin:0 0 1.1rem;text-wrap:balance}
+.subtitle{font-family:var(--display);font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:600;line-height:1.15;letter-spacing:-.018em;color:var(--ink);margin:5rem 0 .9rem}
+.subtitle.first{margin-top:2.5rem}
+.video-subtitle{font-family:var(--display);font-size:1.15rem;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--ink);text-align:left;margin:2.25rem 0 .2rem}
+.paper-ref{font-size:.8rem;letter-spacing:.01em;text-align:center;color:var(--muted);margin:0 auto 2.5rem}
+.paper-ref.left{text-align:left;margin:0 0 1.1rem}
+.video-subtitle + .paper-ref{text-align:left;margin:0 0 .6rem}
+.content{margin:0 0 1.05rem;text-align:left}
+.section.narrow .content{font-size:1.12rem;line-height:1.65}
+
+/* figures sit in cards */
+.fig{margin:2.25rem auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(.9rem,2.4vw,2rem);box-shadow:var(--shadow);overflow:hidden}
+.fig img{margin:0 auto;width:100%;border-radius:6px}
+.fig.small{max-width:820px}
+.fig.col{max-width:720px}
+.fig + .content,.fig + .narrow > .content:first-child{margin-top:0}
+
+.fig.chart svg{display:block;width:100%;height:auto;font-family:inherit}
+.fig.chart.col{max-width:780px}
+.fig.chart.small{max-width:none}
+
+/* tables */
+.results-table-container{overflow-x:auto;margin:2rem auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:1.1rem 1.4rem .5rem;box-shadow:var(--shadow)}
+.results-table{width:100%;border-collapse:collapse;font-size:.92rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.results-table caption{caption-side:top;padding:.2rem 0 .9rem;font-size:.9rem;line-height:1.5;color:var(--muted);text-align:left}
+.results-table caption strong{color:var(--ink)}
+.results-table th,.results-table td{padding:.8rem 1rem;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.results-table tbody tr:last-child td{border-bottom:0}
+.results-table th{font-weight:600;color:var(--muted);font-size:.82rem;letter-spacing:.01em}
+.results-table .highlight-row td{background:rgba(0,113,227,.055);font-weight:500}
+.results-table .highlight-row td:first-child{border-radius:10px 0 0 10px}
+.results-table .highlight-row td:last-child{border-radius:0 10px 10px 0}
+.results-table .method-name{text-align:left;font-weight:500}
+.results-table strong{color:var(--ink);font-weight:700}
+.note{font-size:.85rem;color:var(--muted);text-align:left;margin:-1rem 0 1.75rem}
+
+/* videos, plots and the player */
+.task-picker{display:flex;align-items:center;justify-content:center;gap:.4rem;width:max-content;margin:0 auto 2rem;padding:.3rem;background:rgba(0,0,0,.05);border-radius:999px}
+.task-picker button{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:50%;width:2.3rem;height:2.3rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.task-picker button:hover{color:var(--blue)}
+.task-picker button:focus-visible,.pp:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.task-name{min-width:9.5rem;text-align:center;font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--ink)}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:860px;margin:0 auto}
+.vids figure{margin:0;position:relative}
+.vids figcaption{position:absolute;z-index:2;top:.7rem;left:.7rem;font-size:.78rem;font-weight:600;letter-spacing:.01em;color:#fff;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.2rem .65rem;border-radius:999px}
+.vids video{width:100%;height:auto;background:#000;border-radius:var(--r-md);box-shadow:var(--shadow)}
+.video-frame{position:relative}
+.failure-label{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);color:#ff4b43;font-size:clamp(1.1rem,2.5vw,1.8rem);font-weight:700;text-shadow:0 1px 4px #000,0 0 8px #000;pointer-events:none}
+.instr{text-align:center;color:var(--muted);font-size:.95rem;margin:.9rem 0 0}
+.plot{margin:.5rem auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:.9rem 1rem .4rem;box-shadow:var(--shadow)}
+.plot svg{display:block;width:100%;height:auto;font-family:inherit}
+.vids video,.plot svg{cursor:pointer}
+.player{position:sticky;bottom:14px;z-index:5;display:flex;align-items:center;gap:.9rem;max-width:560px;margin:1.4rem auto 0;padding:.4rem 1.1rem .4rem .45rem;font-size:.85rem;color:var(--muted);background:rgba(232,232,237,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:999px}
+.timeline{flex:1;min-width:0;accent-color:var(--blue);cursor:pointer}
+.player-time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp{font:inherit;color:#fff;background:var(--blue);border:0;border-radius:50%;width:2.4rem;height:2.4rem;flex:none;display:grid;place-items:center;cursor:pointer}
+.pp svg{width:.95rem;height:.95rem;fill:currentColor}
+.pp:hover{background:#0077ed}
+
+.footer{padding:2.5rem 1.5rem 3.5rem;text-align:center;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
+.footer p{margin:0}
+
+@media (max-width:768px){
+  body{font-size:1rem}
+  .hero{padding-top:7rem}
+  .section{padding:4.5rem 0}
+  .container{padding:0 1rem}
+  .subtitle{margin-top:3.5rem}
+  .vids{grid-template-columns:1fr;gap:1rem}
+  .navbar .in{padding:0 .5rem}
+  .navbar .brand{display:none}
+  .navbar .end{margin:0 auto}
+  .navbar a{padding:.4rem .65rem;font-size:.82rem}
+  .results-table-container{padding:.8rem .6rem .3rem}
+  .player{position:static}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="navbar" aria-label="Sections"><div class="in">
+<a class="brand" href="#top">VIG</a>
+<div class="end">
+<a href="#method">Method</a>
+<a href="#videos">Videos</a>
+<a href="#results">Results</a>
+<a href="#tadpole">TADPoLe</a>
+<a href="#policies">Robot Policies</a>
+</div></div></nav>
+
+<section class="hero" id="top">
+<h1 class="publication-title">Video Generation Models Are Implicit Value Estimators for Robot Manipulation</h1>
+</section>
+
+<div class="container">
+
+<div class="narrow">
+<div class="fig"><img src="assets/fig_teaser.jpg" alt="The value rises on a successful place mug execution and falls on a miss."></div>
+<p class="teaser-cap">We score robot executions with a pretrained video generation model, zero-shot. The value rises on a successful execution and falls on a miss.</p>
+</div>
+
+<hr>
+<section class="section narrow" id="abstract">
+<h2 class="title">Abstract</h2>
+<p class="content">A text-and-image-to-video generation model is trained to predict how a scene evolves under a language description. We read a dense estimate of task progress, often referred to as value, from that same training, <b>with no value head and no progress labels</b>. The model predicts the observed motion more accurately with the instruction than with the empty caption while the robot makes progress, and less accurately when the motion departs from the instruction. We take the difference in prediction error as the <b>instruction gain</b>, and summing it over the video gives a signed value: <b>it rises with progress and falls when an execution fails</b>. In contrast, zero-shot estimators that query vision-language models, or that are trained to predict progress, keep rising on failed executions. Our method, <b>Value from Instruction Gain (VIG)</b>, tracks progress on large robot datasets and separates successes from real failures on eight real-world manipulation tasks. We use this value to <b>improve &pi;<sub>0.5</sub> in the real world</b> by weighting action chunks during behavior cloning and by ranking imagined futures at test time.</p>
+</section>
+
+<hr>
+<section class="section" id="method">
+<h2 class="title">Method</h2>
+<p class="paper-ref">Paper reference: Section 3 and Figure 2</p>
+<div class="fig wide"><img src="assets/fig_method.jpg" alt="VIG overview."></div>
+<div class="narrow" style="margin-top:1.75rem">
+<p class="content"><b>Split the video into prefixes.</b> We slide over the video in short, overlapping prefixes. Each prefix is one frame that the video generation model conditions on, followed by the next 16 frames.</p>
+<p class="content"><b>Predict each prefix with and without the instruction.</b> We add noise to the 16 frames and let the model predict how to remove it twice: once given the task instruction, and once given an empty caption. When the robot does what the instruction says, knowing the instruction makes this prediction more accurate. How much the instruction lowers the prediction error is the <b>instruction gain</b>.</p>
+<p class="content"><b>Add up the gains.</b> The value at time <i>t</i> is the sum of the instruction gains of the prefixes that end by <i>t</i>, so it only uses the frames seen so far. It rises while the robot makes progress and falls when the robot's motion contradicts the instruction.</p>
+
+<h3 class="subtitle" style="text-align:center">Where the instruction gain comes from</h3>
+<p class="paper-ref">Paper reference: Section 3.3 and Figure 3</p>
+</div>
+<div class="fig wide"><img src="assets/fig_instruction_gain_anatomy.jpg" alt="Instruction gain on a success and a failure of place mug."></div>
+<div class="narrow" style="margin-top:1.25rem">
+<p class="content">A successful (left) and a failed (right) place mug execution, one prefix per column. The colored row shows where in the image the instruction lowers the prediction error (green) or raises it (red). On the success, the gain sits on the mug and the saucer, and the value rises. On the failure, the gripper lifts off without the mug, while the model given the instruction still expects the mug to move to the saucer; the gain on the mug turns red and the value falls. The plots below show the cumulative instruction gain. The numbered markers (1–4) on each curve correspond to the four timestamps visualized above, ordered from left to right. The generated frames in the middle rows are for illustration only.</p>
+</div>
+</section>
+
+<hr>
+<section class="section" id="videos">
+<h2 class="title">Value on Real Robot Videos</h2>
+<p class="paper-ref">Paper reference: Sections 4.3–4.4; Appendix F.4–F.5 (Figure 9 and Table 14)</p>
+<div class="task-picker" aria-label="Choose a task">
+<button id="task-prev" type="button" aria-label="Previous task" title="Previous task">&#8592;</button>
+<span class="task-name" id="task-name" aria-live="polite"></span>
+<button id="task-next" type="button" aria-label="Next task" title="Next task">&#8594;</button>
+</div>
+<div class="narrow">
+<div class="vids">
+<figure><figcaption>Success</figcaption><video id="v0" muted playsinline preload="auto"></video></figure>
+<figure><figcaption>Failure</figcaption><div class="video-frame"><video id="v1" muted playsinline preload="auto"></video><span id="failure-label" class="failure-label" hidden>Failure</span></div></figure>
+</div>
+<p class="instr" id="instr"></p>
+<h3 class="video-subtitle">Zero-shot VIG</h3>
+<p class="paper-ref">Paper reference: Sections 4.3–4.4, Tables 2–3</p>
+<div class="plot"><svg id="plot-zs" viewBox="0 0 900 270" role="img" aria-label="Zero-shot value over time for the success and the failure"></svg></div>
+<h3 class="video-subtitle">Fine-tuned VIG</h3>
+<p class="paper-ref">Paper reference: Section 4.3 and Table 2; Appendix F.5 and Table 14</p>
+<div class="plot"><svg id="plot-ft" viewBox="0 0 900 270" role="img" aria-label="Fine-tuned value over time for the success and the failure"></svg></div>
+<div class="player"><button type="button" id="pp" class="pp" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></button><input id="timeline" class="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Video playback position"><span id="player-time" class="player-time">0:00 / 0:00</span></div>
+<p class="content" style="margin-top:1.25rem">Each task shows one success and one real failure, picked as the episodes whose final zero-shot value is the median of their set rather than by hand. The value at each moment uses only the frames seen so far.</p>
+</div>
+</section>
+
+<hr>
+<section class="section" id="results">
+<h2 class="title">Results</h2>
+<div class="narrow">
+
+<h3 class="subtitle first">Large robot datasets</h3>
+<p class="paper-ref left">Paper reference: Section 4.2, Figure 4, and Table 1</p>
+<p class="content">We score episodes from Bridge and RT-1 zero-shot and compare with two estimators that query a vision-language model: GVL asks for the completion percentage of each frame, and TOPReward reads the probability that the task is complete. These datasets contain only successes, so for each episode we also make a failure by playing it forward to the middle and then backward. VOC measures whether the value rises over a successful episode; ROC-AUC measures whether successes end with a higher value than failures.</p>
+<div class="results-table-container"><table class="results-table">
+<caption><strong>Zero-shot value estimation on Bridge and RT-1.</strong> Higher is better for both metrics.</caption>
+<thead><tr><th class="method-name"></th><th colspan="2">Bridge</th><th colspan="2">RT-1</th></tr>
+<tr><th class="method-name">Method</th><th>VOC</th><th>ROC-AUC</th><th>VOC</th><th>ROC-AUC</th></tr></thead>
+<tbody>
+<tr><td class="method-name">GVL</td><td>0.76</td><td>0.927</td><td><strong>0.91</strong></td><td><strong>0.971</strong></td></tr>
+<tr><td class="method-name">TOPReward</td><td>0.82</td><td>0.800</td><td>0.84</td><td>0.876</td></tr>
+<tr class="highlight-row"><td class="method-name">VIG (Wan2.2)</td><td><strong>0.94</strong><sup>&Dagger;</sup></td><td>0.738</td><td>0.73</td><td>0.693</td></tr>
+<tr class="highlight-row"><td class="method-name">VIG (Cosmos3-Nano)</td><td>0.87</td><td><strong>0.938</strong></td><td><strong>0.91</strong></td><td>0.958</td></tr>
+</tbody></table></div>
+<p class="note"><sup>&Dagger;</sup>With Wan2.2 the value also rises on the failure episodes, so its high VOC does not show that it tracks progress.</p>
+<div class="fig"><img src="assets/fig_bridge_case.jpg" alt="Value of GVL, TOPReward and VIG on one Bridge episode and its failure."></div>
+<p class="content">On one Bridge episode, GVL's progress jumps from frame to frame and TOPReward ends higher on the failure, while the value from VIG rises on the success and falls on the failure.</p>
+
+<h3 class="subtitle">Real-world tasks</h3>
+<p class="paper-ref left">Paper reference: Sections 4.3–4.4 and Appendix B, Figure 7</p>
+<p class="content">To test on real failures, we collected eight tasks on an xArm7 robot, each with 20 successes and 25 real failures: four easier pick-and-place tasks (top) and four harder tasks that need precise placement, pouring, or tool use (bottom).</p>
+</div>
+<div class="fig"><img src="assets/fig_tasks_overview.jpg" alt="The eight real-world tasks."></div>
+<div class="narrow">
+<p class="content" style="margin-top:1.25rem">Any value that grows with time looks good on successes, so the telling case is a failure, where a value that tracks progress should fall. The values from GVL and TOPReward keep rising on failures. The value from VIG falls.</p>
+<div class="results-table-container"><table class="results-table">
+<caption><strong>VOC on real failures.</strong> Lower is better: the value should fall once an execution goes wrong.</caption>
+<thead><tr><th class="method-name">Method</th><th>Easier (4 tasks)</th><th>Harder (4 tasks)</th></tr></thead>
+<tbody>
+<tr><td class="method-name">GVL</td><td>0.71</td><td>0.82</td></tr>
+<tr><td class="method-name">TOPReward</td><td>0.63</td><td>0.66</td></tr>
+<tr class="highlight-row"><td class="method-name">VIG, zero-shot</td><td>&minus;0.23</td><td><strong>&minus;0.21</strong></td></tr>
+<tr class="highlight-row"><td class="method-name">VIG, fine-tuned</td><td><strong>&minus;0.26</strong></td><td>&minus;0.16</td></tr>
+</tbody></table></div>
+
+<h3 class="subtitle">Object masks and fine-tuning</h3>
+<p class="paper-ref left">Paper reference: Section 4.3 and Table 2; Appendix F.2 and Table 12</p>
+<p class="content">Two simple additions improve VIG further. Object masks count the instruction gain only on the objects named in the instruction, with no training. Fine-tuning the video generation model on five successful demonstrations per task helps most on the harder tasks.</p>
+<div class="results-table-container"><table class="results-table">
+<caption><strong>VIG on the eight real-world tasks.</strong> Higher is better for both metrics.</caption>
+<thead><tr><th class="method-name"></th><th colspan="2">Easier (4 tasks)</th><th colspan="2">Harder (4 tasks)</th></tr>
+<tr><th class="method-name">VIG</th><th>VOC</th><th>ROC-AUC</th><th>VOC</th><th>ROC-AUC</th></tr></thead>
+<tbody>
+<tr><td class="method-name">Zero-shot</td><td>0.70</td><td>0.91</td><td>0.38</td><td>0.77</td></tr>
+<tr><td class="method-name">Zero-shot + object masks</td><td><strong>0.85</strong></td><td><strong>0.98</strong></td><td>0.68</td><td>0.85</td></tr>
+<tr><td class="method-name">Fine-tuned</td><td>0.83</td><td>0.94</td><td><strong>0.72</strong></td><td>0.93</td></tr>
+<tr><td class="method-name">Fine-tuned + object masks</td><td>0.79</td><td>0.97</td><td>0.63</td><td><strong>0.95</strong></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- tadpole:begin -->
+<hr>
+<section class="section" id="tadpole">
+<h2 class="title">Comparison with TADPoLe</h2>
+<p class="paper-ref">Paper reference: Appendix, Comparison with TADPoLe</p>
+<div class="narrow">
+<p class="content">TADPoLe also scores a video with a pretrained generative model, but it noises every frame and rewards how plausible the video looks under the instruction. We compute its reward with the same Cosmos3-Nano model on a Bridge episode and on a failure made by reversing the motion halfway.</p>
+<div class="vids">
+<figure><figcaption>Success</figcaption><video id="tad-v0" src="assets/tadpole_success.mp4" muted playsinline preload="auto"></video></figure>
+<figure><figcaption>Failure</figcaption><video id="tad-v1" src="assets/tadpole_failure.mp4" muted playsinline preload="auto"></video></figure>
+</div>
+<p class="instr">Instruction: &ldquo;Put sushi in pot cardboard fence&rdquo;</p>
+<h3 class="video-subtitle">TADPoLe</h3>
+<div class="plot"><svg id="tad-plot-tad" viewBox="0 0 900 270" role="img" aria-label="TADPoLe cumulative reward over time for the success and the failure"></svg></div>
+<h3 class="video-subtitle">VIG</h3>
+<div class="plot"><svg id="tad-plot-vig" viewBox="0 0 900 270" role="img" aria-label="VIG value over time for the success and the failure"></svg></div>
+<div class="player"><button type="button" id="tad-pp" class="pp" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></button><input id="tad-timeline" class="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Video playback position"><span id="tad-time" class="player-time">0:00 / 0:00</span></div>
+<p class="content" style="margin-top:1.25rem">TADPoLe's cumulative reward rises identically on the success and the failure, whereas the value from VIG falls once the motion reverses.</p>
+</div>
+</section>
+<script>
+(function(){
+"use strict";
+var CLIPS=[{"file":"tadpole_success.mp4","dur":5.4,"tad":[[0.0,1.349],[0.4,2.597],[0.8,4.145],[1.2,5.613],[1.6,7.116],[2.0,8.577],[2.4,10.178],[2.8,11.819],[3.2,13.374],[3.6,14.914],[4.0,16.411],[4.4,17.861],[4.8,19.215],[5.2,20.632]],"vig":[[0.8,0.004],[1.2,0.436],[1.6,0.673],[2.0,0.672],[2.4,0.636],[2.8,0.717],[3.2,1.264],[3.6,1.918],[4.0,2.424],[4.4,2.778],[4.8,3.2],[5.2,3.345]]},{"file":"tadpole_failure.mp4","dur":5.4,"tad":[[0.0,1.361],[0.4,2.602],[0.8,4.16],[1.2,5.646],[1.6,7.106],[2.0,8.534],[2.4,10.052],[2.8,11.634],[3.2,13.017],[3.6,14.424],[4.0,15.906],[4.4,17.387],[4.8,18.957],[5.2,20.5]],"vig":[[0.8,0.18],[1.2,0.227],[1.6,0.394],[2.0,0.335],[2.4,0.397],[2.8,0.514],[3.2,0.716],[3.6,1.003],[4.0,0.86],[4.4,0.899],[4.8,-0.399],[5.2,-1.717]]}];
+var NS="http://www.w3.org/2000/svg",W=900,H=270,L=58,R=16,T=14,B=46,COL=["#2e9e5b","#d9473f"],HOLD=1200;
+var V=[document.getElementById("tad-v0"),document.getElementById("tad-v1")],pp=document.getElementById("tad-pp"),tl=document.getElementById("tad-timeline"),tm=document.getElementById("tad-time");
+var dur=Math.max(CLIPS[0].dur,CLIPS[1].dur),started=false,paused=true,holding=false,timer=0;
+var charts=[{k:"tad",label:"Cumulative reward",svg:document.getElementById("tad-plot-tad")},{k:"vig",label:"Value",svg:document.getElementById("tad-plot-vig")}];
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function text(s,a,p){var e=el("text",a,p);e.textContent=s;return e}
+function interp(pts,t){if(t<=pts[0][0])return pts[0];if(t>=pts[pts.length-1][0])return pts[pts.length-1];for(var i=1;i<pts.length;i++)if(t<=pts[i][0]){var a=pts[i-1],b=pts[i],f=(t-a[0])/(b[0]-a[0]||1);return [t,a[1]+f*(b[1]-a[1])]}return pts[0]}
+function X(t){return L+(W-L-R)*t/dur}
+charts.forEach(function(c){
+  var svg=c.svg,all=[0];CLIPS.forEach(function(q){q[c.k].forEach(function(p){all.push(p[1])})});
+  var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+  var Y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))};
+  el("line",{x1:L,y1:Y(0),x2:W-R,y2:Y(0),stroke:"#b5b5b5","stroke-dasharray":"4 4","stroke-width":1},svg);
+  el("line",{x1:L,y1:T,x2:L,y2:H-B,stroke:"#7a7a7a","stroke-width":1},svg);el("line",{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:"#7a7a7a","stroke-width":1},svg);
+  for(var s=0;s<=dur+1e-6;s+=1){el("line",{x1:X(s),y1:H-B,x2:X(s),y2:H-B+5,stroke:"#7a7a7a"},svg);text(String(s),{x:X(s),y:H-B+20,"text-anchor":"middle","font-size":13,fill:"#4a4a4a"},svg)}
+  text("Time (s)",{x:(L+W-R)/2,y:H-6,"text-anchor":"middle","font-size":14,fill:"#4a4a4a"},svg);
+  text(c.label,{x:18,y:(T+H-B)/2,"text-anchor":"middle","font-size":14,fill:"#4a4a4a",transform:"rotate(-90 18 "+(T+H-B)/2+")"},svg);
+  text("0",{x:L-7,y:Y(0)+4,"text-anchor":"end","font-size":13,fill:"#4a4a4a"},svg);
+  c.cursor=el("line",{x1:L,y1:T,x2:L,y2:H-B,stroke:"#9a9a9a","stroke-width":1},svg);c.items=[];
+  var defs=el("defs",{},svg);
+  CLIPS.forEach(function(q,i){
+    var id="tadclip"+c.k+i,rect=el("rect",{x:0,y:0,width:0,height:H},el("clipPath",{id:id},defs));
+    var a={points:q[c.k].map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)}).join(" "),fill:"none",stroke:COL[i],"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round","clip-path":"url(#"+id+")"};
+    if(i)a["stroke-dasharray"]="7 5";el("polyline",a,svg);
+    c.items.push({pts:q[c.k],rect:rect,dot:el("circle",{r:4.5,fill:COL[i],stroke:"#fff","stroke-width":1.5},svg),Y:Y});
+  });
+  [["Success",0],["Failure",1]].forEach(function(q){var x=L+16+q[1]*104,y=T+12,a={x1:x,y1:y,x2:x+26,y2:y,stroke:COL[q[1]],"stroke-width":2.5};if(q[1])a["stroke-dasharray"]="7 5";el("line",a,svg);text(q[0],{x:x+32,y:y+4.5,"font-size":13,fill:"#4a4a4a"},svg)});
+  svg.addEventListener("click",function(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width;seek(Math.max(0,Math.min(dur,(x-L)/(W-L-R)*dur)))});
+});
+function now(){return holding?dur:Math.min(V[0].currentTime||0,dur)}
+function button(playing){var s=playing?"Pause":"Play";pp.setAttribute("aria-label",s);pp.title=s;pp.querySelector("path").setAttribute("d",playing?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 3v18l14-9z")}
+function playAll(){V.forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})})}
+function seekAll(t){V.forEach(function(v,i){try{v.currentTime=Math.min(t,Math.max(0,CLIPS[i].dur-0.01))}catch(e){}})}
+function restart(){clearTimeout(timer);holding=false;seekAll(0);if(!paused)playAll()}
+function seek(t){clearTimeout(timer);holding=false;started=true;seekAll(t);if(!paused)playAll()}
+function toggle(){if(paused){paused=false;started=true;button(true);if(holding)restart();else playAll()}else{paused=true;clearTimeout(timer);button(false);V.forEach(function(v){v.pause()})}}
+V[0].addEventListener("ended",function(){if(!paused){holding=true;timer=setTimeout(restart,HOLD)}});
+V.forEach(function(v){v.addEventListener("click",toggle)});pp.addEventListener("click",toggle);
+tl.max=dur;tl.addEventListener("input",function(){seek(+tl.value)});
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function tick(){
+  var t=started?now():dur;  // before playback starts the whole curves are shown
+  tl.value=started?now():0;tm.textContent=fmt(started?now():0)+" / "+fmt(dur);
+  if(started&&!paused&&!holding&&Math.abs(V[1].currentTime-V[0].currentTime)>0.12)V[1].currentTime=V[0].currentTime;
+  charts.forEach(function(c){
+    c.cursor.setAttribute("x1",X(t).toFixed(1));c.cursor.setAttribute("x2",X(t).toFixed(1));c.cursor.style.display=started?"":"none";
+    c.items.forEach(function(it){var p=interp(it.pts,t);it.rect.setAttribute("width",Math.max(0,X(p[0])));it.dot.setAttribute("cx",X(p[0]).toFixed(1));it.dot.setAttribute("cy",it.Y(p[1]).toFixed(1))});
+  });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+<!-- tadpole:end -->
+<hr>
+<section class="section" id="policies">
+<h2 class="title">Improving Robot Policies</h2>
+<p class="paper-ref">Paper reference: Section 5 and Figure 5</p>
+<div class="narrow">
+<p class="content">We use the value from VIG in two ways to improve the &pi;<sub>0.5</sub> policy on the real robot.</p>
+<p class="content"><b>During training.</b> When fine-tuning &pi;<sub>0.5</sub> on demonstrations, failures, and its own rollouts, we drop the action chunks of rollouts and failures after which the value does not rise over the next 5 seconds.</p>
+<p class="content"><b>During deployment.</b> The policy proposes four candidate action chunks. An action-conditioned video generation model imagines the next 16 frames for each one, VIG scores each imagined video, and the robot executes the first half of the best candidate before planning again.</p>
+<!-- chart:real:begin -->
+<div class="fig col chart"><svg viewBox="0 0 760 400" role="img" aria-label="Real-robot success rates without and with VIG, for training and for deployment."><line x1="58" y1="354.0" x2="748" y2="354.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="358.5" text-anchor="end" font-size="13" fill="#6e6e73">0</text><line x1="58" y1="288.5" x2="748" y2="288.5" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="293.0" text-anchor="end" font-size="13" fill="#6e6e73">25</text><line x1="58" y1="223.0" x2="748" y2="223.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="227.5" text-anchor="end" font-size="13" fill="#6e6e73">50</text><line x1="58" y1="157.5" x2="748" y2="157.5" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="162.0" text-anchor="end" font-size="13" fill="#6e6e73">75</text><line x1="58" y1="92.0" x2="748" y2="92.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="96.5" text-anchor="end" font-size="13" fill="#6e6e73">100</text><text transform="rotate(-90 16 223.0)" x="16" y="227.0" text-anchor="middle" font-size="13.5" fill="#6e6e73">Success rate (%)</text><rect x="250" y="10" width="14" height="14" rx="4" fill="#d2d2d7"/><text x="272" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">Without VIG</text><rect x="420" y="10" width="14" height="14" rx="4" fill="#0071e3"/><text x="442" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">With VIG</text><text x="230.5" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Advantage-Weighted Behavior Cloning</text><path d="M105.2,354.0V222.8Q105.2,217.8 110.2,217.8H144.2Q149.2,217.8 149.2,222.8V354.0Z" fill="#d2d2d7"/><text x="127.2" y="210.8" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">52</text><path d="M153.2,354.0V207.0Q153.2,202.0 158.2,202.0H192.2Q197.2,202.0 197.2,207.0V354.0Z" fill="#0071e3"/><text x="175.2" y="195.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">58</text><text x="151.2" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Place Mug</text><path d="M263.9,354.0V191.3Q263.9,186.3 268.9,186.3H302.9Q307.9,186.3 307.9,191.3V354.0Z" fill="#d2d2d7"/><text x="285.9" y="179.3" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">64</text><path d="M311.9,354.0V175.6Q311.9,170.6 316.9,170.6H350.9Q355.9,170.6 355.9,175.6V354.0Z" fill="#0071e3"/><text x="333.9" y="163.6" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">70</text><text x="309.9" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Pick Shoe</text><text x="575.5" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Planning with Imagined Futures</text><path d="M450.1,354.0V222.8Q450.1,217.8 455.1,217.8H489.1Q494.1,217.8 494.1,222.8V354.0Z" fill="#d2d2d7"/><text x="472.1" y="210.8" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">52</text><path d="M498.1,354.0V191.3Q498.1,186.3 503.1,186.3H537.1Q542.1,186.3 542.1,191.3V354.0Z" fill="#0071e3"/><text x="520.1" y="179.3" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">64</text><text x="496.1" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Place Mug</text><path d="M608.9,354.0V275.2Q608.9,270.2 613.9,270.2H647.9Q652.9,270.2 652.9,275.2V354.0Z" fill="#d2d2d7"/><text x="630.9" y="263.2" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">32</text><path d="M656.9,354.0V259.4Q656.9,254.4 661.9,254.4H695.9Q700.9,254.4 700.9,259.4V354.0Z" fill="#0071e3"/><text x="678.9" y="247.4" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">38</text><text x="654.9" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Pick Shoe</text><line x1="403.0" y1="44" x2="403.0" y2="386" stroke="#e3e3e8" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
+<!-- chart:real:end -->
+<p class="content" style="margin-top:1.25rem">Success rate of &pi;<sub>0.5</sub> on two real-world tasks without and with VIG, during training (left) and during deployment (right).</p>
+
+<h3 class="subtitle">Planning in simulation</h3>
+<p class="paper-ref left">Paper reference: Section 5.2 and Figure 6</p>
+<p class="content">The same planning loop raises the success rate of a Cosmos3-Nano policy on all but one LIBERO-10 task and on average.</p>
+<!-- chart:sim:begin -->
+<div class="fig small chart"><svg viewBox="0 0 940 400" role="img" aria-label="LIBERO-10 success rate per task without and with planning."><line x1="58" y1="338.0" x2="928" y2="338.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="342.5" text-anchor="end" font-size="13" fill="#6e6e73">0</text><line x1="58" y1="269.0" x2="928" y2="269.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="273.5" text-anchor="end" font-size="13" fill="#6e6e73">25</text><line x1="58" y1="200.0" x2="928" y2="200.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="204.5" text-anchor="end" font-size="13" fill="#6e6e73">50</text><line x1="58" y1="131.0" x2="928" y2="131.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="135.5" text-anchor="end" font-size="13" fill="#6e6e73">75</text><line x1="58" y1="62.0" x2="928" y2="62.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="66.5" text-anchor="end" font-size="13" fill="#6e6e73">100</text><text transform="rotate(-90 16 200.0)" x="16" y="204.0" text-anchor="middle" font-size="13.5" fill="#6e6e73">Success rate (%)</text><rect x="310" y="10" width="14" height="14" rx="4" fill="#d2d2d7"/><text x="332" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">Without Planning</text><rect x="480" y="10" width="14" height="14" rx="4" fill="#0071e3"/><text x="502" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">With Planning</text><path d="M70.4,338.0V149.8Q70.4,144.8 75.4,144.8H89.4Q94.4,144.8 94.4,149.8V338.0Z" fill="#d2d2d7"/><text x="82.4" y="137.8" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">70.0</text><path d="M98.4,338.0V122.2Q98.4,117.2 103.4,117.2H117.4Q122.4,117.2 122.4,122.2V338.0Z" fill="#0071e3"/><text x="110.4" y="110.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">80.0</text><text x="96.4" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Cheese/</text><text x="96.4" y="378" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Butter</text><path d="M147.1,338.0V168.3Q147.1,163.3 152.1,163.3H166.1Q171.1,163.3 171.1,168.3V338.0Z" fill="#d2d2d7"/><text x="159.1" y="156.3" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">63.3</text><path d="M175.1,338.0V154.5Q175.1,149.5 180.1,149.5H194.1Q199.1,149.5 199.1,154.5V338.0Z" fill="#0071e3"/><text x="187.1" y="142.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">68.3</text><text x="173.1" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Soup/</text><text x="173.1" y="378" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Sauce</text><path d="M223.8,338.0V168.3Q223.8,163.3 228.8,163.3H242.8Q247.8,163.3 247.8,168.3V338.0Z" fill="#d2d2d7"/><text x="235.8" y="156.3" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">63.3</text><path d="M251.8,338.0V163.6Q251.8,158.6 256.8,158.6H270.8Q275.8,158.6 275.8,163.6V338.0Z" fill="#0071e3"/><text x="263.8" y="151.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">65.0</text><text x="249.8" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Stove</text><path d="M300.5,338.0V168.3Q300.5,163.3 305.5,163.3H319.5Q324.5,163.3 324.5,168.3V338.0Z" fill="#d2d2d7"/><text x="312.5" y="156.3" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">63.3</text><path d="M328.5,338.0V145.1Q328.5,140.1 333.5,140.1H347.5Q352.5,140.1 352.5,145.1V338.0Z" fill="#0071e3"/><text x="340.5" y="133.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">71.7</text><text x="326.5" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Soup/</text><text x="326.5" y="378" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Cheese</text><path d="M377.3,338.0V182.1Q377.3,177.1 382.3,177.1H396.3Q401.3,177.1 401.3,182.1V338.0Z" fill="#d2d2d7"/><text x="389.3" y="170.1" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">58.3</text><path d="M405.3,338.0V140.7Q405.3,135.7 410.3,135.7H424.3Q429.3,135.7 429.3,140.7V338.0Z" fill="#0071e3"/><text x="417.3" y="128.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">73.3</text><text x="403.3" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Book</text><path d="M454.0,338.0V186.5Q454.0,181.5 459.0,181.5H473.0Q478.0,181.5 478.0,186.5V338.0Z" fill="#d2d2d7"/><text x="466.0" y="174.5" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">56.7</text><path d="M482.0,338.0V113.1Q482.0,108.1 487.0,108.1H501.0Q506.0,108.1 506.0,113.1V338.0Z" fill="#0071e3"/><text x="494.0" y="101.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">83.3</text><text x="480.0" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Drawer</text><path d="M530.7,338.0V232.6Q530.7,227.6 535.7,227.6H549.7Q554.7,227.6 554.7,232.6V338.0Z" fill="#d2d2d7"/><text x="542.7" y="220.6" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">40.0</text><path d="M558.7,338.0V191.2Q558.7,186.2 563.7,186.2H577.7Q582.7,186.2 582.7,191.2V338.0Z" fill="#0071e3"/><text x="570.7" y="179.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">55.0</text><text x="556.7" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Mugs</text><path d="M607.5,338.0V292.5Q607.5,287.5 612.5,287.5H626.5Q631.5,287.5 631.5,292.5V338.0Z" fill="#d2d2d7"/><text x="619.5" y="280.5" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">18.3</text><path d="M635.5,338.0V296.9Q635.5,291.9 640.5,291.9H654.5Q659.5,291.9 659.5,296.9V338.0Z" fill="#0071e3"/><text x="647.5" y="284.9" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">16.7</text><text x="633.5" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Microwave</text><path d="M684.2,338.0V306.3Q684.2,301.3 689.2,301.3H703.2Q708.2,301.3 708.2,306.3V338.0Z" fill="#d2d2d7"/><text x="696.2" y="294.3" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">13.3</text><path d="M712.2,338.0V283.1Q712.2,278.1 717.2,278.1H731.2Q736.2,278.1 736.2,283.1V338.0Z" fill="#0071e3"/><text x="724.2" y="271.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">21.7</text><text x="710.2" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Mug/</text><text x="710.2" y="378" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Pudding</text><rect x="760.9" y="336.5" width="24.0" height="1.5" fill="#d2d2d7"/><text x="772.9" y="331.0" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">0.0</text><path d="M788.9,338.0V338.0Q788.9,333.3 793.6,333.3H808.2Q812.9,333.3 812.9,338.0V338.0Z" fill="#0071e3"/><text x="800.9" y="326.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">1.7</text><text x="786.9" y="362" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Moka</text><text x="786.9" y="378" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1d1d1f">Pots</text><path d="M863.6,338.0V219.6Q863.6,214.6 868.6,214.6H882.6Q887.6,214.6 887.6,219.6V338.0Z" fill="#d2d2d7"/><text x="875.6" y="207.6" text-anchor="middle" font-size="11.5" font-weight="500" fill="#6e6e73">44.7</text><path d="M891.6,338.0V194.8Q891.6,189.8 896.6,189.8H910.6Q915.6,189.8 915.6,194.8V338.0Z" fill="#0071e3"/><text x="903.6" y="182.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">53.7</text><text x="889.6" y="362" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">Mean</text><line x1="838.3" y1="48" x2="838.3" y2="386" stroke="#e3e3e8" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
+<!-- chart:sim:end -->
+</div>
+</section>
+
+</div>
+
+<footer class="footer"><p>Page layout adapted from the Nerfies project page template.</p></footer>
+
+<script>
+(function(){
+"use strict";
+var DATA=[{"name":"Place mug","instr":"Pick and place the mug on the saucer","group":"easier","clips":[{"kind":"Success","file":"clip_1_success.mp4","dur":9.4,"zs":[[0.8,-61.0],[1.6,-202.6],[2.4,-223.4],[3.2,-278.4],[4.0,225.0],[4.8,937.5],[5.6,1077.0],[6.4,1709.8],[7.2,2596.8],[8.0,3225.5],[8.8,4118.8],[9.2,4617.5]],"ft":[[0.8,-5.3],[1.6,113.6],[2.4,173.7],[3.2,230.3],[4.0,385.8],[4.8,603.9],[5.6,858.1],[6.4,1548.5],[7.2,2399.9],[8.0,3287.6],[8.8,3548.4],[9.2,3777.8]]},{"kind":"Failure","file":"clip_1_failure.mp4","dur":5.0,"zs":[[0.8,-106.5],[1.6,-205.6],[2.4,-236.2],[3.2,-535.3],[4.0,-617.2],[4.8,-448.4]],"ft":[[0.8,-51.1],[1.6,-60.8],[2.4,-83.3],[3.2,-225.6],[4.0,-136.8],[4.8,-480.0]]}]},{"name":"Bowl","instr":"Put the yellow bowl on the brown plate","group":"easier","clips":[{"kind":"Success","file":"clip_2_success.mp4","dur":6.4,"zs":[[0.8,56.1],[1.6,158.4],[2.4,305.3],[3.2,352.3],[4.0,793.5],[4.8,1493.3],[5.6,2267.5],[6.2,2920.2]],"ft":[[0.8,159.9],[1.6,411.8],[2.4,616.4],[3.2,1280.4],[4.0,2031.1],[4.8,3374.1],[5.6,3726.5],[6.2,3992.9]]},{"kind":"Failure","file":"clip_2_failure.mp4","dur":6.6,"zs":[[0.8,3.5],[1.6,237.8],[2.4,237.4],[3.2,946.7],[4.0,599.4],[4.8,-506.1],[5.6,-694.6],[6.4,-1142.6]],"ft":[[0.8,131.6],[1.6,729.7],[2.4,1371.5],[3.2,1147.1],[4.0,1237.9],[4.8,698.6],[5.6,213.5],[6.4,-1127.3]]}]},{"name":"Pour","instr":"Pour the carton into the mug","group":"harder","clips":[{"kind":"Success","file":"clip_3_success.mp4","dur":9.0,"zs":[[0.8,-27.1],[1.6,-35.5],[2.4,7.4],[3.2,-392.3],[4.0,-898.5],[4.8,-1002.0],[5.6,-1088.5],[6.4,-636.3],[7.2,115.2],[8.0,585.1],[8.8,811.8]],"ft":[[0.8,2.0],[1.6,-11.6],[2.4,10.6],[3.2,20.9],[4.0,188.5],[4.8,463.7],[5.6,577.2],[6.4,895.5],[7.2,1424.8],[8.0,1557.4],[8.8,1783.5]]},{"kind":"Failure","file":"clip_3_failure.mp4","dur":9.4,"zs":[[0.8,-44.1],[1.6,-94.6],[2.4,-102.3],[3.2,-704.8],[4.0,-1135.7],[4.8,-1107.7],[5.6,-1524.1],[6.4,-1555.2],[7.2,-1691.3],[8.0,-1697.1],[8.8,-1806.2],[9.2,-2053.9]],"ft":[[0.8,-14.0],[1.6,-23.8],[2.4,32.8],[3.2,-142.2],[4.0,-210.1],[4.8,-442.9],[5.6,-622.8],[6.4,-695.0],[7.2,-748.0],[8.0,-839.3],[8.8,-894.1],[9.2,-1221.1]]}]},{"name":"Sweep","instr":"Sweep the brown trash into the dustpan","group":"harder","clips":[{"kind":"Success","file":"clip_4_success.mp4","dur":8.8,"zs":[[0.8,-134.1],[1.6,-219.7],[2.4,-193.7],[3.2,-383.2],[4.0,-598.6],[4.8,-825.1],[5.6,-617.2],[6.4,-122.1],[7.2,1030.5],[8.0,2594.8],[8.6,3512.5]],"ft":[[0.8,89.5],[1.6,270.6],[2.4,348.6],[3.2,151.0],[4.0,431.2],[4.8,495.2],[5.6,1731.9],[6.4,2612.0],[7.2,3222.3],[8.0,4394.6],[8.6,6011.8]]},{"kind":"Failure","file":"clip_4_failure.mp4","dur":8.6,"zs":[[0.8,16.4],[1.6,-98.8],[2.4,-113.8],[3.2,-307.0],[4.0,-575.3],[4.8,-619.5],[5.6,-526.3],[6.4,-208.1],[7.2,-124.0],[8.0,-382.3],[8.4,-634.7]],"ft":[[0.8,-21.3],[1.6,76.7],[2.4,127.2],[3.2,387.9],[4.0,433.7],[4.8,290.9],[5.6,262.2],[6.4,565.4],[7.2,690.9],[8.0,518.7],[8.4,-19.4]]}]}];
+var NS="http://www.w3.org/2000/svg", W=900, H=270, L=58, R=16, T=14, B=46, GREEN="#2e9e5b", RED="#d9473f", HOLD=1200;
+var taskIndex=0, taskName=document.getElementById("task-name"), prevTask=document.getElementById("task-prev"), nextTask=document.getElementById("task-next"), instr=document.getElementById("instr"), pp=document.getElementById("pp");
+var V=[document.getElementById("v0"), document.getElementById("v1")], failureLabel=document.getElementById("failure-label");
+var timeline=document.getElementById("timeline"), playerTime=document.getElementById("player-time");
+// One clock drives the paired videos and both value plots.
+var charts=[{mode:"zs",svg:document.getElementById("plot-zs"),items:[],cursor:null,X:null},{mode:"ft",svg:document.getElementById("plot-ft"),items:[],cursor:null,X:null}], dur=0, mi=0, started=false, paused=false, holding=false, holdTimer=0, loadId=0;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function text(s,a,p){var e=el("text",a,p);e.textContent=s;return e}
+function clipDur(i){return DATA[taskIndex].clips[i].dur}
+function interp(pts,t){
+  if(t>=pts[pts.length-1][0])return pts[pts.length-1];
+  for(var i=1;i<pts.length;i++)if(t<=pts[i][0]){var a=pts[i-1],b=pts[i],f=(t-a[0])/(b[0]-a[0]||1);return [t,a[1]+f*(b[1]-a[1])]}
+  return pts[0];
+}
+function now(){return holding?dur:Math.min(V[mi].currentTime||0,dur)}
+function setPlayButton(playing){var label=playing?"Pause":"Play";pp.setAttribute("aria-label",label);pp.title=label;pp.querySelector("path").setAttribute("d",playing?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 3v18l14-9z")}
+function play(v){var p=v.play();if(p&&p.then)p.then(function(){started=true;setPlayButton(true)}).catch(function(){})}
+function seekAll(t){V.forEach(function(v,i){try{v.currentTime=Math.min(t,Math.max(0,clipDur(i)-0.01))}catch(e){}})}
+function playAll(){var t=now();V.forEach(function(v,i){if(i===mi||t<clipDur(i)-0.05)play(v)})}
+function restart(){clearTimeout(holdTimer);holding=false;seekAll(0);if(!paused)playAll()}
+function seek(t){clearTimeout(holdTimer);holding=false;V.forEach(function(v){v.pause()});seekAll(t);if(!paused)playAll();else tick()}
+function toggle(){
+  if(!started||paused){paused=false;setPlayButton(true);if(holding||!started)restart();else playAll()}
+  else{paused=true;clearTimeout(holdTimer);setPlayButton(false);V.forEach(function(v){v.pause()})}
+}
+V.forEach(function(v,i){
+  v.addEventListener("ended",function(){if(i===mi&&!paused){holding=true;holdTimer=setTimeout(restart,HOLD)}});
+  v.addEventListener("click",toggle);
+});
+pp.addEventListener("click",toggle);
+timeline.addEventListener("input",function(){if(!started){started=true;paused=true;setPlayButton(false)}seek(+timeline.value)});
+charts.forEach(function(chart){chart.svg.addEventListener("click",function(ev){if(!chart.X)return;var r=chart.svg.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width;seek(Math.max(0,Math.min(dur,(x-L)/(W-L-R)*dur)))})});
+function draw(chart){
+  var tk=DATA[taskIndex], m=chart.mode, svg=chart.svg;
+  while(svg.firstChild)svg.removeChild(svg.firstChild); chart.items=[];
+  var all=[0];
+  tk.clips.forEach(function(c){c[m].forEach(function(p){all.push(p[1])})});
+  var lo=Math.min.apply(null,all), hi=Math.max.apply(null,all), pad=(hi-lo)*0.08||1; lo-=pad; hi+=pad;
+  chart.X=function(t){return L+(W-L-R)*t/dur}; var X=chart.X, Y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))};
+  el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"},svg);
+  el("line",{x1:L,y1:Y(0),x2:W-R,y2:Y(0),stroke:"#b5b5b5","stroke-dasharray":"4 4","stroke-width":1},svg);
+  el("line",{x1:L,y1:T,x2:L,y2:H-B,stroke:"#7a7a7a","stroke-width":1},svg);
+  el("line",{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:"#7a7a7a","stroke-width":1},svg);
+  for(var s=0;s<=dur+1e-6;s+=1){el("line",{x1:X(s),y1:H-B,x2:X(s),y2:H-B+(s%2?3:5),stroke:"#7a7a7a"},svg);if(s%2===0)text(String(s),{x:X(s),y:H-B+20,"text-anchor":"middle","font-size":13,fill:"#4a4a4a"},svg)}
+  text("Time (s)",{x:(L+W-R)/2,y:H-6,"text-anchor":"middle","font-size":14,fill:"#4a4a4a"},svg);
+  text("Value",{x:18,y:(T+H-B)/2,"text-anchor":"middle","font-size":14,fill:"#4a4a4a",transform:"rotate(-90 18 "+(T+H-B)/2+")"},svg);
+  text("0",{x:L-7,y:Y(0)+4,"text-anchor":"end","font-size":13,fill:"#4a4a4a"},svg);
+  chart.cursor=el("line",{x1:L,y1:T,x2:L,y2:H-B,stroke:"#9a9a9a","stroke-width":1},svg);
+  var defs=el("defs",{},svg);
+  tk.clips.forEach(function(c,i){
+    var col=i?RED:GREEN, pts=[[0,0]].concat(c[m]), id="clip"+m+i;
+    var rect=el("rect",{x:0,y:0,width:0,height:H},el("clipPath",{id:id},defs));
+    el("polyline",{points:pts.map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)}).join(" "),fill:"none",stroke:col,"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round","clip-path":"url(#"+id+")"},svg);
+    var dot=el("circle",{r:4.5,fill:col,stroke:"#fff","stroke-width":1.5},svg);
+    chart.items.push({c:c,pts:pts,rect:rect,dot:dot,Y:Y});
+  });
+  [["Success",GREEN],["Failure",RED]].forEach(function(q,i){var x=L+16+i*104,y=T+12;el("line",{x1:x,y1:y,x2:x+26,y2:y,stroke:q[1],"stroke-width":2.5},svg);text(q[0],{x:x+32,y:y+4.5,"font-size":13,fill:"#4a4a4a"},svg)});
+}
+function tick(){
+  if(!charts[0].X)return;
+  var t=started?now():dur;  // before playback starts (or if autoplay is blocked) show the whole curves
+  var playbackTime=started?now():0;
+  timeline.value=playbackTime;
+  function formatTime(s){s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+  playerTime.textContent=formatTime(playbackTime)+" / "+formatTime(dur);
+  failureLabel.hidden=!started||t<clipDur(1)-0.01;
+  if(started&&!paused&&!holding){  // keep the follower on the master's clock
+    var si=1-mi, S=V[si];
+    if(t<clipDur(si)-0.05){if(Math.abs(S.currentTime-t)>0.12)S.currentTime=t; if(S.paused)play(S)}
+  }
+  charts.forEach(function(chart){
+    var X=chart.X;
+    chart.cursor.setAttribute("x1",X(t).toFixed(1)); chart.cursor.setAttribute("x2",X(t).toFixed(1)); chart.cursor.style.display=started?"":"none";
+    chart.items.forEach(function(it){
+      var p=interp(it.pts,Math.min(t,it.c.dur));
+      it.rect.setAttribute("width",Math.max(0,X(p[0])));
+      it.dot.setAttribute("cx",X(p[0]).toFixed(1)); it.dot.setAttribute("cy",it.Y(p[1]).toFixed(1));
+    });
+  });
+}
+function loop(){tick();requestAnimationFrame(loop)}
+function load(){
+  var tk=DATA[taskIndex], id=++loadId, ready=0;
+  taskName.textContent=tk.name;
+  dur=Math.max(tk.clips[0].dur,tk.clips[1].dur); timeline.max=dur;
+  mi=tk.clips[0].dur>=tk.clips[1].dur?0:1; clearTimeout(holdTimer); holding=false; started=false; failureLabel.hidden=true;
+  setPlayButton(false);
+  V.forEach(function(v,i){
+    v.pause();
+    v.addEventListener("canplay",function f(){v.removeEventListener("canplay",f);if(id===loadId&&++ready===2&&!paused){seekAll(0);playAll()}});
+    v.src="assets/"+tk.clips[i].file; v.load();
+  });
+  instr.textContent="Instruction: “"+tk.instr+"”";
+  charts.forEach(draw); tick();
+}
+function changeTask(direction){taskIndex=(taskIndex+direction+DATA.length)%DATA.length;load()}
+prevTask.addEventListener("click",function(){changeTask(-1)}); nextTask.addEventListener("click",function(){changeTask(1)});
+load(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
