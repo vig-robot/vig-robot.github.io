@@ -63,6 +63,28 @@ hr{display:none}
 .fig.chart.col{max-width:780px}
 .fig.chart.small{max-width:none}
 
+/* plan:begin */
+.fig.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:1.5rem 2rem;align-items:center}
+.plan-obs img,.plan-row video,.plan-strip img{width:100%;border-radius:12px;display:block}
+.plan-cap{font-size:.82rem;font-weight:600;color:var(--ink);text-align:center;margin-top:.55rem}
+.plan-instr{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.15rem}
+.plan-rows{display:grid;gap:.45rem}
+.plan-row{display:grid;grid-template-columns:6.2rem minmax(0,13rem) minmax(0,1fr);gap:1.1rem;align-items:center;padding:.4rem .7rem;border-radius:14px;border:1.5px solid transparent}
+.plan-row.head{padding-top:0;padding-bottom:0;font-size:.78rem;font-weight:600;color:var(--muted);text-align:center}
+.plan-row.head div:last-child{text-align:left}
+.plan-row.sel{background:rgba(0,113,227,.06);border-color:var(--blue)}
+.plan-name{font-size:.88rem;font-weight:500;color:var(--ink);line-height:1.25}
+.plan-name span{display:block;font-size:.75rem;font-weight:600;color:var(--blue)}
+.plan-val{display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+.plan-val b{font-weight:500;color:var(--muted)}
+.plan-row.sel .plan-val b{font-weight:700;color:var(--ink)}
+.plan-bar{height:.85rem;min-width:3px;border-radius:5px;background:#d2d2d7;flex:none;max-width:calc(100% - 3.6rem)}
+.plan-row.sel .plan-bar{background:var(--blue)}
+.plan-exec{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.6rem}
+.plan-exec .plan-cap{margin:0 0 .7rem}
+.plan-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+@media (max-width:768px){.fig.plan{grid-template-columns:1fr}.plan-obs{max-width:260px;margin:0 auto}.plan-row{grid-template-columns:4.6rem minmax(0,6.5rem) minmax(0,1fr);gap:.6rem;padding:.35rem .4rem}.plan-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* plan:end */
 /* tables */
 .results-table-container{overflow-x:auto;margin:2rem auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:1.1rem 1.4rem .5rem;box-shadow:var(--shadow)}
 .results-table{width:100%;border-collapse:collapse;font-size:.92rem;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -340,6 +362,18 @@ requestAnimationFrame(tick);
 <div class="fig col chart"><svg viewBox="0 0 760 400" role="img" aria-label="Real-robot success rates without and with VIG, for training and for deployment."><line x1="58" y1="354.0" x2="748" y2="354.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="358.5" text-anchor="end" font-size="13" fill="#6e6e73">0</text><line x1="58" y1="288.5" x2="748" y2="288.5" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="293.0" text-anchor="end" font-size="13" fill="#6e6e73">25</text><line x1="58" y1="223.0" x2="748" y2="223.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="227.5" text-anchor="end" font-size="13" fill="#6e6e73">50</text><line x1="58" y1="157.5" x2="748" y2="157.5" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="162.0" text-anchor="end" font-size="13" fill="#6e6e73">75</text><line x1="58" y1="92.0" x2="748" y2="92.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="96.5" text-anchor="end" font-size="13" fill="#6e6e73">100</text><text transform="rotate(-90 16 223.0)" x="16" y="227.0" text-anchor="middle" font-size="13.5" fill="#6e6e73">Success rate (%)</text><rect x="250" y="10" width="14" height="14" rx="4" fill="#d2d2d7"/><text x="272" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">Without VIG</text><rect x="420" y="10" width="14" height="14" rx="4" fill="#0071e3"/><text x="442" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">With VIG</text><text x="230.5" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Advantage-Weighted Behavior Cloning</text><path d="M105.2,354.0V222.8Q105.2,217.8 110.2,217.8H144.2Q149.2,217.8 149.2,222.8V354.0Z" fill="#d2d2d7"/><text x="127.2" y="210.8" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">52</text><path d="M153.2,354.0V207.0Q153.2,202.0 158.2,202.0H192.2Q197.2,202.0 197.2,207.0V354.0Z" fill="#0071e3"/><text x="175.2" y="195.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">58</text><text x="151.2" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Place Mug</text><path d="M263.9,354.0V191.3Q263.9,186.3 268.9,186.3H302.9Q307.9,186.3 307.9,191.3V354.0Z" fill="#d2d2d7"/><text x="285.9" y="179.3" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">64</text><path d="M311.9,354.0V175.6Q311.9,170.6 316.9,170.6H350.9Q355.9,170.6 355.9,175.6V354.0Z" fill="#0071e3"/><text x="333.9" y="163.6" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">70</text><text x="309.9" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Pick Shoe</text><text x="575.5" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Planning with Imagined Futures</text><path d="M450.1,354.0V222.8Q450.1,217.8 455.1,217.8H489.1Q494.1,217.8 494.1,222.8V354.0Z" fill="#d2d2d7"/><text x="472.1" y="210.8" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">52</text><path d="M498.1,354.0V191.3Q498.1,186.3 503.1,186.3H537.1Q542.1,186.3 542.1,191.3V354.0Z" fill="#0071e3"/><text x="520.1" y="179.3" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">64</text><text x="496.1" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Place Mug</text><path d="M608.9,354.0V275.2Q608.9,270.2 613.9,270.2H647.9Q652.9,270.2 652.9,275.2V354.0Z" fill="#d2d2d7"/><text x="630.9" y="263.2" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">32</text><path d="M656.9,354.0V259.4Q656.9,254.4 661.9,254.4H695.9Q700.9,254.4 700.9,259.4V354.0Z" fill="#0071e3"/><text x="678.9" y="247.4" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">38</text><text x="654.9" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Pick Shoe</text><line x1="403.0" y1="44" x2="403.0" y2="386" stroke="#e3e3e8" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
 <!-- chart:real:end -->
 <p class="content" style="margin-top:1.25rem">Success rate of &pi;<sub>0.5</sub> on two real-world tasks without and with VIG, during training (left) and during deployment (right).</p>
+
+<!-- plan-real:begin -->
+<h3 class="subtitle">Planning on the real robot</h3>
+<p class="paper-ref left">Paper reference: Section 5.2</p>
+<p class="content">One planning decision on place mug. The policy proposes four action chunks from the same observation, the action-conditioned video generation model imagines the future of each, and VIG scores each imagined future with the instruction.</p>
+<div class="fig plan">
+<div class="plan-obs"><img src="assets/plan_real_obs.jpg" alt="The observation at the decision."><div class="plan-cap">Observation</div><div class="plan-instr">&ldquo;Pick and place the mug on the saucer&rdquo;</div></div>
+<div class="plan-rows"><div class="plan-row head"><div></div><div>Imagined future</div><div>VIG value</div></div><div class="plan-row"><div class="plan-name">Candidate 1</div><video src="assets/plan_real_c1.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 1"></video><div class="plan-val"><div class="plan-bar" style="width:58.3%"></div><b>+0.23</b></div></div><div class="plan-row"><div class="plan-name">Candidate 2</div><video src="assets/plan_real_c2.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 2"></video><div class="plan-val"><div class="plan-bar" style="width:53.5%"></div><b>+0.21</b></div></div><div class="plan-row"><div class="plan-name">Candidate 3</div><video src="assets/plan_real_c3.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 3"></video><div class="plan-val"><div class="plan-bar" style="width:39.5%"></div><b>+0.16</b></div></div><div class="plan-row sel"><div class="plan-name">Candidate 4<span>selected</span></div><video src="assets/plan_real_c4.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 4"></video><div class="plan-val"><div class="plan-bar" style="width:100.0%"></div><b>+0.40</b></div></div></div>
+<div class="plan-exec"><div class="plan-cap">Executed on the robot: the selected action chunk, then replanning</div><div class="plan-strip"><img src="assets/plan_real_exec_1.jpg" alt="Camera frame at decision 2 of the episode."><img src="assets/plan_real_exec_2.jpg" alt="Camera frame at decision 3 of the episode."><img src="assets/plan_real_exec_3.jpg" alt="Camera frame at decision 4 of the episode."><img src="assets/plan_real_exec_4.jpg" alt="Camera frame at decision 5 of the episode."></div></div>
+</div>
+<p class="content">The two imagined futures that lift the mug get the highest values, and the robot executes the highest one. Only the selected action chunk runs on the real robot, so the other candidates have no outcome; the frames show the camera at the decisions that follow.</p>
+<!-- plan-real:end -->
 
 <h3 class="subtitle">Planning in simulation</h3>
 <p class="paper-ref left">Paper reference: Section 5.2 and Figure 6</p>
