@@ -64,12 +64,12 @@ hr{display:none}
 .fig.chart.small{max-width:none}
 
 /* plan:begin */
-.fig.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:1.5rem 2rem;align-items:center}
-.plan-obs img,.plan-row video,.plan-strip img{width:100%;border-radius:12px;display:block}
+.fig.plan{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,2.6fr);gap:1.5rem 1.6rem;align-items:center}
+.plan-obs img,.plan-row video,.plan-row img,.plan-strip img{width:100%;border-radius:12px;display:block}
 .plan-cap{font-size:.82rem;font-weight:600;color:var(--ink);text-align:center;margin-top:.55rem}
 .plan-instr{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.15rem}
 .plan-rows{display:grid;gap:.45rem}
-.plan-row{display:grid;grid-template-columns:6.2rem minmax(0,13rem) minmax(0,1fr);gap:1.1rem;align-items:center;padding:.4rem .7rem;border-radius:14px;border:1.5px solid transparent}
+.plan-row{display:grid;grid-template-columns:5.4rem minmax(0,9.2rem) minmax(0,6.9rem) minmax(8rem,1fr);gap:.9rem;align-items:center;padding:.4rem .7rem;border-radius:14px;border:1.5px solid transparent}
 .plan-row.head{padding-top:0;padding-bottom:0;font-size:.78rem;font-weight:600;color:var(--muted);text-align:center}
 .plan-row.head div:last-child{text-align:left}
 .plan-row.sel{background:rgba(0,113,227,.06);border-color:var(--blue)}
@@ -78,12 +78,15 @@ hr{display:none}
 .plan-val{display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-variant-numeric:tabular-nums}
 .plan-val b{font-weight:500;color:var(--muted)}
 .plan-row.sel .plan-val b{font-weight:700;color:var(--ink)}
-.plan-bar{height:.85rem;min-width:3px;border-radius:5px;background:#d2d2d7;flex:none;max-width:calc(100% - 3.6rem)}
+.plan-track{position:relative;flex:1;height:.85rem}
+.plan-track i{position:absolute;top:-.35rem;bottom:-.35rem;width:1px;background:#b0b0b6}
+.plan-bar{position:absolute;top:0;height:100%;min-width:3px;border-radius:5px;background:#d2d2d7}
+.plan-bar.neg{background:#e3a6a2}
 .plan-row.sel .plan-bar{background:var(--blue)}
 .plan-exec{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.6rem}
 .plan-exec .plan-cap{margin:0 0 .7rem}
 .plan-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
-@media (max-width:768px){.fig.plan{grid-template-columns:1fr}.plan-obs{max-width:260px;margin:0 auto}.plan-row{grid-template-columns:4.6rem minmax(0,6.5rem) minmax(0,1fr);gap:.6rem;padding:.35rem .4rem}.plan-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:768px){.fig.plan{grid-template-columns:1fr}.plan-obs{max-width:260px;margin:0 auto}.plan-row{grid-template-columns:3.9rem minmax(0,1.33fr) minmax(0,1fr) minmax(0,1.1fr);gap:.45rem;padding:.35rem .35rem}.plan-name{font-size:.75rem}.plan-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* plan:end */
 /* tables */
 .results-table-container{overflow-x:auto;margin:2rem auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:1.1rem 1.4rem .5rem;box-shadow:var(--shadow)}
@@ -369,10 +372,9 @@ requestAnimationFrame(tick);
 <p class="content">One planning decision on place mug. The policy proposes four action chunks from the same observation, the action-conditioned video generation model imagines the future of each, and VIG scores each imagined future with the instruction.</p>
 <div class="fig plan">
 <div class="plan-obs"><img src="assets/plan_real_obs.jpg" alt="The observation at the decision."><div class="plan-cap">Observation</div><div class="plan-instr">&ldquo;Pick and place the mug on the saucer&rdquo;</div></div>
-<div class="plan-rows"><div class="plan-row head"><div></div><div>Imagined future</div><div>VIG value</div></div><div class="plan-row"><div class="plan-name">Candidate 1</div><video src="assets/plan_real_c1.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 1"></video><div class="plan-val"><div class="plan-bar" style="width:58.3%"></div><b>+0.23</b></div></div><div class="plan-row"><div class="plan-name">Candidate 2</div><video src="assets/plan_real_c2.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 2"></video><div class="plan-val"><div class="plan-bar" style="width:53.5%"></div><b>+0.21</b></div></div><div class="plan-row"><div class="plan-name">Candidate 3</div><video src="assets/plan_real_c3.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 3"></video><div class="plan-val"><div class="plan-bar" style="width:39.5%"></div><b>+0.16</b></div></div><div class="plan-row sel"><div class="plan-name">Candidate 4<span>selected</span></div><video src="assets/plan_real_c4.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 4"></video><div class="plan-val"><div class="plan-bar" style="width:100.0%"></div><b>+0.40</b></div></div></div>
-<div class="plan-exec"><div class="plan-cap">Executed on the robot: the selected action chunk, then replanning</div><div class="plan-strip"><img src="assets/plan_real_exec_1.jpg" alt="Camera frame at decision 2 of the episode."><img src="assets/plan_real_exec_2.jpg" alt="Camera frame at decision 3 of the episode."><img src="assets/plan_real_exec_3.jpg" alt="Camera frame at decision 4 of the episode."><img src="assets/plan_real_exec_4.jpg" alt="Camera frame at decision 5 of the episode."></div></div>
+<div class="plan-rows"><div class="plan-row head"><div></div><div>Imagined future</div><div>Last frame</div><div>VIG value</div></div><div class="plan-row"><div class="plan-name">Candidate 1</div><video src="assets/plan_real_c1.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 1"></video><img class="plan-zoom" src="assets/plan_real_z1.jpg" alt="Last imagined frame of candidate 1, cropped around the mug."><div class="plan-val"><div class="plan-track"><i style="left:36.4%"></i><div class="plan-bar" style="left:36.4%;width:45.7%"></div></div><b>+0.16</b></div></div><div class="plan-row"><div class="plan-name">Candidate 2</div><video src="assets/plan_real_c2.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 2"></video><img class="plan-zoom" src="assets/plan_real_z2.jpg" alt="Last imagined frame of candidate 2, cropped around the mug."><div class="plan-val"><div class="plan-track"><i style="left:36.4%"></i><div class="plan-bar" style="left:36.4%;width:25.1%"></div></div><b>+0.09</b></div></div><div class="plan-row sel"><div class="plan-name">Candidate 3<span>selected</span></div><video src="assets/plan_real_c3.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 3"></video><img class="plan-zoom" src="assets/plan_real_z3.jpg" alt="Last imagined frame of candidate 3, cropped around the mug."><div class="plan-val"><div class="plan-track"><i style="left:36.4%"></i><div class="plan-bar" style="left:36.4%;width:63.6%"></div></div><b>+0.22</b></div></div><div class="plan-row"><div class="plan-name">Candidate 4</div><video src="assets/plan_real_c4.mp4" autoplay loop muted playsinline preload="auto" aria-label="Imagined future of candidate 4"></video><img class="plan-zoom" src="assets/plan_real_z4.jpg" alt="Last imagined frame of candidate 4, cropped around the mug."><div class="plan-val"><div class="plan-track"><i style="left:36.4%"></i><div class="plan-bar neg" style="left:0.0%;width:36.4%"></div></div><b>&minus;0.13</b></div></div></div>
 </div>
-<p class="content">The two imagined futures that lift the mug get the highest values, and the robot executes the highest one. Only the selected action chunk runs on the real robot, so the other candidates have no outcome; the frames show the camera at the decisions that follow.</p>
+<p class="content">The two imagined futures that lift the mug get the highest values, and the one that also carries it toward the saucer gets the highest. The two that leave the mug on the table score lower, one of them below zero. The robot executes the first half of the highest-value action chunk and plans again.</p>
 <!-- plan-real:end -->
 
 <h3 class="subtitle">Planning in simulation</h3>
