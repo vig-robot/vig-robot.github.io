@@ -92,6 +92,18 @@ hr{display:none}
 @media (max-width:900px){.plan-pair{grid-template-columns:1fr;width:auto;left:0;transform:none}}
 @media (max-width:480px){.plan-row{grid-template-columns:3.9rem minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr);gap:.4rem;padding:.3rem}.plan-name{font-size:.68rem}}
 /* plan:end */
+/* pairs:begin */
+.pair{margin:2rem 0 2.5rem}
+.pair-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 .7rem}
+.pair-title{font-family:var(--display);font-size:1.15rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.pair-speed{font-size:.75rem;font-weight:600;color:var(--muted);background:rgba(0,0,0,.05);border-radius:999px;padding:.15rem .6rem}
+.pair .vids{max-width:none}
+.pair-sub{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.45rem}
+.pair-out{position:absolute;bottom:.7rem;right:.7rem;font-size:.82rem;font-weight:700;color:#fff;padding:.25rem .7rem;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.pair-out.ok{background:var(--green)}.pair-out.no{background:var(--red)}
+.pair .player{position:static;margin-top:.9rem}
+.pair-text{margin-top:.9rem}
+/* pairs:end */
 /* tables */
 .results-table-container{overflow-x:auto;margin:2rem auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:1.1rem 1.4rem .5rem;box-shadow:var(--shadow)}
 .results-table{width:100%;border-collapse:collapse;font-size:.92rem;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -369,6 +381,58 @@ requestAnimationFrame(tick);
 <div class="fig col chart"><svg viewBox="0 0 760 400" role="img" aria-label="Real-robot success rates without and with VIG, for training and for deployment."><line x1="58" y1="354.0" x2="748" y2="354.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="358.5" text-anchor="end" font-size="13" fill="#6e6e73">0</text><line x1="58" y1="288.5" x2="748" y2="288.5" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="293.0" text-anchor="end" font-size="13" fill="#6e6e73">25</text><line x1="58" y1="223.0" x2="748" y2="223.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="227.5" text-anchor="end" font-size="13" fill="#6e6e73">50</text><line x1="58" y1="157.5" x2="748" y2="157.5" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="162.0" text-anchor="end" font-size="13" fill="#6e6e73">75</text><line x1="58" y1="92.0" x2="748" y2="92.0" stroke="#e3e3e8" stroke-width="1"/><text x="48" y="96.5" text-anchor="end" font-size="13" fill="#6e6e73">100</text><text transform="rotate(-90 16 223.0)" x="16" y="227.0" text-anchor="middle" font-size="13.5" fill="#6e6e73">Success rate (%)</text><rect x="250" y="10" width="14" height="14" rx="4" fill="#d2d2d7"/><text x="272" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">Without VIG</text><rect x="420" y="10" width="14" height="14" rx="4" fill="#0071e3"/><text x="442" y="22" font-size="14.5" font-weight="500" fill="#1d1d1f">With VIG</text><text x="230.5" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Advantage-Weighted Behavior Cloning</text><path d="M105.2,354.0V222.8Q105.2,217.8 110.2,217.8H144.2Q149.2,217.8 149.2,222.8V354.0Z" fill="#d2d2d7"/><text x="127.2" y="210.8" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">52</text><path d="M153.2,354.0V207.0Q153.2,202.0 158.2,202.0H192.2Q197.2,202.0 197.2,207.0V354.0Z" fill="#0071e3"/><text x="175.2" y="195.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">58</text><text x="151.2" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Place Mug</text><path d="M263.9,354.0V191.3Q263.9,186.3 268.9,186.3H302.9Q307.9,186.3 307.9,191.3V354.0Z" fill="#d2d2d7"/><text x="285.9" y="179.3" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">64</text><path d="M311.9,354.0V175.6Q311.9,170.6 316.9,170.6H350.9Q355.9,170.6 355.9,175.6V354.0Z" fill="#0071e3"/><text x="333.9" y="163.6" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">70</text><text x="309.9" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Pick Shoe</text><text x="575.5" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Planning with Imagined Futures</text><path d="M450.1,354.0V222.8Q450.1,217.8 455.1,217.8H489.1Q494.1,217.8 494.1,222.8V354.0Z" fill="#d2d2d7"/><text x="472.1" y="210.8" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">52</text><path d="M498.1,354.0V191.3Q498.1,186.3 503.1,186.3H537.1Q542.1,186.3 542.1,191.3V354.0Z" fill="#0071e3"/><text x="520.1" y="179.3" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">64</text><text x="496.1" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Place Mug</text><path d="M608.9,354.0V275.2Q608.9,270.2 613.9,270.2H647.9Q652.9,270.2 652.9,275.2V354.0Z" fill="#d2d2d7"/><text x="630.9" y="263.2" text-anchor="middle" font-size="14.5" font-weight="500" fill="#6e6e73">32</text><path d="M656.9,354.0V259.4Q656.9,254.4 661.9,254.4H695.9Q700.9,254.4 700.9,259.4V354.0Z" fill="#0071e3"/><text x="678.9" y="247.4" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1d1f">38</text><text x="654.9" y="380" text-anchor="middle" font-size="14.5" fill="#1d1d1f">Pick Shoe</text><line x1="403.0" y1="44" x2="403.0" y2="386" stroke="#e3e3e8" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
 <!-- chart:real:end -->
 <p class="content" style="margin-top:1.25rem">Success rate of &pi;<sub>0.5</sub> on two real-world tasks without and with VIG, during training (left) and during deployment (right).</p>
+
+<!-- pairs:begin -->
+<h3 class="subtitle">Same start, without and with VIG</h3>
+<p class="paper-ref left">Paper reference: Section 5 and Figure 5</p>
+<p class="content">Real-robot rollouts on pick shoe from the same start layout. Each pair is one layout on which the policy fails without VIG and succeeds with it.</p>
+<div class="pair" data-speed="2">
+<div class="pair-head"><span class="pair-title">Behavior cloning</span><span class="pair-speed">2&times;</span></div>
+<div class="vids">
+<figure><figcaption>Without VIG</figcaption><div class="video-frame"><video src="assets/pair_acbc_base.mp4" muted playsinline preload="auto" data-dur="13.73"></video><span class="pair-out no" hidden>&#10005; Fails</span></div><div class="pair-sub">Filtered behavior cloning</div></figure>
+<figure><figcaption>With VIG</figcaption><div class="video-frame"><video src="assets/pair_acbc_vig.mp4" muted playsinline preload="auto" data-dur="20.00"></video><span class="pair-out ok" hidden>&#10003; Succeeds</span></div><div class="pair-sub">Advantage-weighted with VIG</div></figure>
+</div>
+<div class="player"><button type="button" class="pp" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></button><input class="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Video playback position"><span class="player-time">0:00 / 0:00</span></div>
+<p class="content pair-text">From the same start, the policy trained with filtered behavior cloning lifts the shoe and drops it back in place; the policy trained with advantage weights from VIG carries it next to the other shoe.</p>
+</div>
+<div class="pair" data-speed="2">
+<div class="pair-head"><span class="pair-title">Planning with imagined futures</span><span class="pair-speed">2&times;</span></div>
+<div class="vids">
+<figure><figcaption>Without VIG</figcaption><div class="video-frame"><video src="assets/pair_plan_base.mp4" muted playsinline preload="auto" data-dur="10.53"></video><span class="pair-out no" hidden>&#10005; Fails</span></div><div class="pair-sub">&pi;<sub>0.5</sub> alone</div></figure>
+<figure><figcaption>With VIG</figcaption><div class="video-frame"><video src="assets/pair_plan_vig.mp4" muted playsinline preload="auto" data-dur="12.27"></video><span class="pair-out ok" hidden>&#10003; Succeeds</span></div><div class="pair-sub">&pi;<sub>0.5</sub> with planning</div></figure>
+</div>
+<div class="player"><button type="button" class="pp" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></button><input class="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Video playback position"><span class="player-time">0:00 / 0:00</span></div>
+<p class="content pair-text">From the same start, &pi;<sub>0.5</sub> on its own drags the shoe and leaves it in place; with planning, the robot carries it next to the other shoe.</p>
+</div>
+<script>
+(function(){
+"use strict";
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+document.querySelectorAll(".pair").forEach(function(box){
+  var V=[].slice.call(box.querySelectorAll("video")),outs=[].slice.call(box.querySelectorAll(".pair-out")),pp=box.querySelector(".pp"),tl=box.querySelector(".timeline"),tm=box.querySelector(".player-time");
+  var speed=+box.dataset.speed||1,durs=V.map(function(v){return +v.dataset.dur}),dur=Math.max.apply(null,durs),mi=durs.indexOf(dur),started=false,paused=true,holding=false,timer=0;
+  V.forEach(function(v){v.playbackRate=speed;v.defaultPlaybackRate=speed});
+  tl.max=dur;
+  function now(){return holding?dur:Math.min(V[mi].currentTime||0,dur)}
+  function button(p){var s=p?"Pause":"Play";pp.setAttribute("aria-label",s);pp.title=s;pp.querySelector("path").setAttribute("d",p?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 3v18l14-9z")}
+  function play(v){v.playbackRate=speed;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function seekAll(t){V.forEach(function(v,i){try{v.currentTime=Math.min(t,Math.max(0,durs[i]-0.02))}catch(e){}})}
+  function playAll(){var t=now();V.forEach(function(v,i){if(i===mi||t<durs[i]-0.05)play(v)})}
+  function restart(){clearTimeout(timer);holding=false;seekAll(0);if(!paused)playAll()}
+  function seek(t){clearTimeout(timer);holding=false;started=true;V.forEach(function(v){v.pause()});seekAll(t);if(!paused)playAll()}
+  function toggle(){if(paused){paused=false;started=true;button(true);if(holding)restart();else playAll()}else{paused=true;clearTimeout(timer);button(false);V.forEach(function(v){v.pause()})}}
+  V[mi].addEventListener("ended",function(){if(!paused){holding=true;timer=setTimeout(restart,1500)}});
+  V.forEach(function(v){v.addEventListener("click",toggle)});pp.addEventListener("click",toggle);
+  tl.addEventListener("input",function(){seek(+tl.value)});
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){paused=false;started=true;button(true);playAll()}else if(!e.isIntersecting&&!paused){paused=true;button(false);V.forEach(function(v){v.pause()})}})},{threshold:.5}).observe(box)}
+  (function tick(){var t=started?now():0;tl.value=t;tm.textContent=fmt(t/speed)+" / "+fmt(dur/speed);
+    outs.forEach(function(o,i){o.hidden=!started||t<durs[i]-0.05});
+    if(started&&!paused&&!holding)V.forEach(function(v,i){if(i!==mi&&t<durs[i]-0.05&&Math.abs(v.currentTime-t)>0.15)v.currentTime=t});
+    requestAnimationFrame(tick)})();
+});
+})();
+</script>
+<!-- pairs:end -->
 
 <!-- plan-real:begin -->
 <h3 class="subtitle">Planning examples</h3>
